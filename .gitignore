@@ -40,4 +40,6 @@ outputs/
 CANDIDPTX_Full_Export/standalone/
 CANDIDPTX_Full_Export/joint/
 CANDIDPTX_Study_Disjoint/*.json
+
+# macOS metadata
 .DS_Store

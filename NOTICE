@@ -27,3 +27,5 @@ The other upstream copyright/attribution headers in individual source files
 are retained. Third-party license files and rights should be reviewed before
 publication. This NOTICE does not grant extra rights over upstream source,
 medical data, checkpoints, or third-party dependencies.
+
+Additional CLoX packaging edits (Phase 11): environment overrides added to CANDID-PTX configuration, COCO path defaults and full-export analysis roots; new read-only split audit and dry-run-first checkpoint evaluation launcher. Original historical Slurm commands remain unchanged.

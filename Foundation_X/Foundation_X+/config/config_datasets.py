@@ -1,4 +1,8 @@
-DATASET_DIR = "/scratch/jliang12/data/" ## For SOL
+import os
+from pathlib import Path
+
+# CLoX portability: environment overrides preserve original paths by default.
+DATASET_DIR = os.environ.get("CLOX_DATASET_DIR", "/scratch/jliang12/data/").rstrip("/") + "/" ## For SOL
 # DATASET_DIR = "/scratch/nuislam/Data/" ## For PHX
 
 DATASETS_CONFIG = {
@@ -120,22 +124,22 @@ DATASETS_CONFIG = {
     "seg_siimacr_testList": "/data/jliang12/nuislam/data_files_splits/pxs/test.txt",
 
     # CANDID-PTX - Classification - Localization - Segmentation
-    "cls_candidptx_root": "/data/jliang12/bmalamut/CANDID-PTX/png/",
-    "cls_candidptx_trainList": "/scratch/ibansal3/CSE494/practice2/candidptx_splits/CANDIDPTX_cls_train.txt",
-    "cls_candidptx_valList": "/scratch/ibansal3/CSE494/practice2/candidptx_splits/CANDIDPTX_cls_val.txt",
-    "cls_candidptx_testList": "/scratch/ibansal3/CSE494/practice2/candidptx_splits/CANDIDPTX_cls_test.txt",
+    "cls_candidptx_root": str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "png"),
+    "cls_candidptx_trainList": str(Path(os.environ.get("CLOX_SPLITS_DIR", "/scratch/ibansal3/CSE494/practice2/candidptx_splits")) / "CANDIDPTX_cls_train.txt"),
+    "cls_candidptx_valList": str(Path(os.environ.get("CLOX_SPLITS_DIR", "/scratch/ibansal3/CSE494/practice2/candidptx_splits")) / "CANDIDPTX_cls_val.txt"),
+    "cls_candidptx_testList": str(Path(os.environ.get("CLOX_SPLITS_DIR", "/scratch/ibansal3/CSE494/practice2/candidptx_splits")) / "CANDIDPTX_cls_test.txt"),
 
     "loc_candidptx_trainTag": "candidptx_pneumothorax_train_full",
     "loc_candidptx_testTag": "candidptx_pneumothorax_val",
-    "loc_candidptx_root": "/data/jliang12/bmalamut/CANDID-PTX/png/",
-    "loc_candidptx_trainList": "/data/jliang12/bmalamut/CANDID-PTX/annotations/CANDID_PTX_train_1.json",
-    "loc_candidptx_valList": "/data/jliang12/bmalamut/CANDID-PTX/annotations/CANDID_PTX_valid_1.json",
-    "loc_candidptx_testList": "/data/jliang12/bmalamut/CANDID-PTX/annotations/CANDID_PTX_test_1.json",
+    "loc_candidptx_root": str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "png"),
+    "loc_candidptx_trainList": str(Path(os.environ.get("CLOX_CANDID_ANNOTATIONS", str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "annotations"))) / "CANDID_PTX_train_1.json"),
+    "loc_candidptx_valList": str(Path(os.environ.get("CLOX_CANDID_ANNOTATIONS", str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "annotations"))) / "CANDID_PTX_valid_1.json"),
+    "loc_candidptx_testList": str(Path(os.environ.get("CLOX_CANDID_ANNOTATIONS", str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "annotations"))) / "CANDID_PTX_test_1.json"),
 
-    "seg_candidptx_root": "/data/jliang12/bmalamut/CANDID-PTX/png",
-    "seg_candidptx_trainList": "/data/jliang12/bmalamut/CANDID-PTX/annotations/masks/train.txt",
-    "seg_candidptx_valList": "/data/jliang12/bmalamut/CANDID-PTX/annotations/masks/valid.txt",
-    "seg_candidptx_testList": "/data/jliang12/bmalamut/CANDID-PTX/annotations/masks/test.txt",
+    "seg_candidptx_root": str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "png"),
+    "seg_candidptx_trainList": str(Path(os.environ.get("CLOX_CANDID_ANNOTATIONS", str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "annotations"))) / "masks/train.txt"),
+    "seg_candidptx_valList": str(Path(os.environ.get("CLOX_CANDID_ANNOTATIONS", str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "annotations"))) / "masks/valid.txt"),
+    "seg_candidptx_testList": str(Path(os.environ.get("CLOX_CANDID_ANNOTATIONS", str(Path(os.environ.get("CLOX_CANDID_ROOT", "/data/jliang12/bmalamut/CANDID-PTX")) / "annotations"))) / "masks/test.txt"),
 
 
     # RSNA PE - Classification - Localization

@@ -20,7 +20,8 @@
 - [ ] Confirm complete standalone classification E13 and localization E10 *training* invocation.
 - [ ] Verify effective teacher/student export head and checkpoint provenance.
 - [ ] Rerun model checkpoint inference and classification AUC from checkpoint.
-- [ ] Review all remaining absolute upstream paths (not fully portable).
+- [x] Add configurable CANDID-PTX dataset/split paths and evaluation preview (local dry-run tested).
+- [ ] Review remaining upstream absolute paths and validate new overrides on Sol (not fully portable).
 - [ ] Confirm CANDID-PTX dataset eligibility, preparation, and patient-disjoint claims.
 - [ ] Establish permitted external access for data/model weights (none bundled).
 - [ ] Independently review third-party copyrights, license obligations and source
@@ -28,7 +29,8 @@
       with explicit modification notice and attribution obligations.
 - [ ] Review source and git history for account identifiers, internal directory
       names, credentials and protected medical information before making public.
-- [ ] Create and publish a GitHub repository; no GitHub upload has occurred.
+- [x] GitHub repository created and `main` branch pushed to https://github.com/ibansal3-beep/CLoX (user-confirmed).
+- [ ] Confirm repository remains private until redistribution/licensing approval.
 
 **Release posture:** technically usable *research-source release candidate*;
 **not** a fully independently reproducible public release. Do not claim complete

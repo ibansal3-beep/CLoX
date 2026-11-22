@@ -1,7 +1,18 @@
-# Hardcoded paths: what has and has not been changed
+# CLoX path portability status
 
-- Four original `CANDIDPTX_Study_Disjoint/*.py` scripts were changed in the **packaged copy** to accept `CLOX_BASE`. Both bootstrap scripts additionally use `CLOX_REPORTS_CSV`. No original Sol source was changed by this package construction.
-- A new `scripts/joint_train_portable.sh` accepts `CLOX_COCO_PATH`, `CLOX_BACKBONE`, `CLOX_OUTPUT`, `CLOX_RESUME`, `CLOX_TOTAL_EPOCHS`. Default is dry-run; `RUN=1` requires Slurm allocation and validates key files.
-- Original Slurm historical files remain unchanged for provenance, including absolute paths and allocation/account lines. They are **not portable**.
-- Other Foundation X+ paths (including dataset config and 7 scanned source Python files), `CANDIDPTX_Full_Export`, and `CANDIDPTX_BBox_Comparison` may still be hardcoded. No blanket replacement was attempted because path semantics differ and could alter the training dataset.
-- This package is not a proof of total reproducibility or clean public redistribution. Review third-party license and sources before publishing.
+## Implemented in the packaged repository
+
+- `Foundation_X/Foundation_X+/config/config_datasets.py`: CANDID-PTX image and segmentation root via `CLOX_CANDID_ROOT`, classification splits via `CLOX_SPLITS_DIR`, localization/segmentation annotations via `CLOX_CANDID_ANNOTATIONS`, and upstream default root via `CLOX_DATASET_DIR`. Unset environment variables preserve original defaults.
+- Four primary/evaluation `main_*.py` entry points now allow `CLOX_COCO_PATH` as the parser default; explicit CLI `--coco_path` still wins.
+- `CANDIDPTX_Full_Export/{verify_map,bootstrap_map}.py` and the four study-disjoint scripts take root from `CLOX_BASE` (default repository parent).
+- `scripts/joint_train_portable.sh`: dry-run-first, configurable Ark backbone, VinDr-CXR data, output, resume and epochs.
+- `scripts/evaluate_checkpoint_portable.sh`: dry-run-first four-task evaluation command preview, explicit checkpoint and model/teacher selection, refuses existing output directories if `RUN=1`.
+- `scripts/validate_candid_splits.py`: metadata-only count/duplicate/line-overlap checks.
+
+## Still inherited and not completely portable
+
+Other legacy Foundation X+ dataset configurations contain fixed upstream `/data` or `/scratch` locations. `datasets_medical.py` and `datasets/coco.py` contain paths for **other datasets**. Original root-level `.sbatch` scripts are preserved unchanged for experiment provenance and still contain Sol-only account, log, and checkpoint locations; never submit them unchanged on another cluster. Data may not exist outside the original authorized Sol mounts. The alternate model export entry points have not been rerun after these changes.
+
+## Tests needed before claiming end-to-end portability
+
+Perform dry-run checks, inspect resolved `DATASETS_CONFIG` entries in the existing Sol Python environment, run a controlled model/dataloader smoke test in an allocated compute node, and rerun strict evaluation on the **packaged copy**. A clean independent environment setup and original prediction generation have not been demonstrated.

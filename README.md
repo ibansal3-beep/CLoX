@@ -4,7 +4,7 @@
 
 Authors: Ishita Bansal, Shafaq Siddiqui, Carlos Mauro · Arizona State University.
 
-> **Status:** Real source files transferred from the ASU Sol working directory on 21 November 2026. This repository has been organized without retraining models. Strict study-disjoint localization evaluation and bootstrap were **reproduced on ASU Sol from existing prediction exports** on 21 November 2026; fresh inference from checkpoint was not conducted. Source code contains machine-specific paths that require configuration.
+> **Status:** Real source files transferred from the ASU Sol working directory on 21 November 2026. This repository has been organized without retraining models. Strict study-disjoint localization evaluation and bootstrap were **reproduced on ASU Sol from existing prediction exports** on 21 November 2026; fresh inference from checkpoint was not conducted. Source code includes configurable CANDID-PTX paths; some historical upstream paths and original Slurm scripts remain machine-specific.
 
 ## Research question
 
@@ -46,7 +46,7 @@ The `.sbatch` files are historical **recorded commands**. They point to cluster-
 
 ## Sol-verified runtime and portability package (2026-11-21)
 
-The current package adds [Sol installation notes](docs/INSTALL_SOL.md), [historical and configurable joint training commands](docs/TRAINING_COMMANDS.md), [dataset/evaluation inputs](docs/DATA_EVALUATION.md), and a [path-portability status report](docs/PORTABILITY_STATUS.md). A synthetic A100 test validated DINO forward and backward after adding a contiguous-gradient guard in the wrapper. Strict study-disjoint mAP and bootstrap were rerun successfully from saved prediction exports. Actual CANDID-PTX checkpoint inference has **not** been repeated.
+The current package adds [CANDID-PTX preparation](docs/CANDID_PTX_PREPARATION.md), [portable checkpoint evaluation](scripts/evaluate_checkpoint_portable.sh), [split validation](scripts/validate_candid_splits.py), and [Sol installation notes](docs/INSTALL_SOL.md), [historical and configurable joint training commands](docs/TRAINING_COMMANDS.md), [dataset/evaluation inputs](docs/DATA_EVALUATION.md), and a [path-portability status report](docs/PORTABILITY_STATUS.md). A synthetic A100 test validated DINO forward and backward after adding a contiguous-gradient guard in the wrapper. Strict study-disjoint mAP and bootstrap were rerun successfully from saved prediction exports. Actual CANDID-PTX checkpoint inference has **not** been repeated.
 
 For recovered historical CANDID-PTX localization evaluation, export provenance, and unresolved student/teacher weight-selection differences, see [Historical experiment commands](docs/HISTORICAL_EXPERIMENT_COMMANDS.md).
 
@@ -63,7 +63,7 @@ The legacy `load_weights.py` utility was corrected for source-level errors (inde
 1. Consult the upstream [Foundation X repository](https://github.com/jlianglab/Foundation_X) and `Foundation_X/Foundation_X+/README.md`. Read `LICENSE` before using or redistributing code.
 2. Prepare a compatible environment using upstream requirements; `requirements_pip.txt` and `requirements_conda.txt` are environment snapshots, not a tested install specification on current platforms. DINO custom CUDA extensions require compilation.
 3. Obtain CANDID-PTX with appropriate authorization and prepare the configured splits/annotations. No imaging data, predictions or model weights are distributed here.
-4. Configure local paths in `config/config_datasets.py`, training scripts and evaluation scripts. Some original scripts use absolute Sol paths.
+4. Set `CLOX_CANDID_ROOT`, `CLOX_SPLITS_DIR`, `CLOX_CANDID_ANNOTATIONS`, `CLOX_COCO_PATH`, `CLOX_BACKBONE` as detailed in the preparation guide; other upstream datasets may still require path configuration.
 5. For the original reported comparisons obtain the E10 localization, E13 classification and E30 joint teacher checkpoints, and re-export predictions with matching image identifiers.
 6. Run the COCO verifier and study-disjoint evaluation after placing expected private annotation and `teacher_fixed.jsonl` exports in the original expected layout; inspect each script before running.
 7. See `docs/REPRODUCIBILITY.md` for evaluation controls and missing artifacts.

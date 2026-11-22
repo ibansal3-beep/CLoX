@@ -9,7 +9,7 @@
 - `CANDIDPTX_Full_Export/{bootstrap_map,verify_map}.py`
 - `FX_CANDIDPTX_Training/` (29 checkpoint files counted), `FX_CANDIDPTX_JOINT_30Epochs/` (30 checkpoint files counted)
 
-**Important:** only filenames/presence have been checked. Data extraction, patient identifiers, split leakage, image ID correspondence, and paths must be independently verified. The strict study-disjoint test is reported as 3,606 images / 3,576 studies; original 3,910 images. Patient-disjoint status was not demonstrated.
+**Important:** input presence and row counts were checked on Sol; the strict localization AP and bootstrap were subsequently reproduced from saved predictions. Dataset extraction and preparation steps, patient-level disjointness, and raw checkpoint inference remain unverified. The strict study-disjoint test is reported as 3,606 images / 3,576 studies; original 3,910 images. Patient-disjoint status was not demonstrated.
 
 ## Required prediction inputs for study-disjoint evaluation
 
@@ -22,7 +22,7 @@ $CLOX_BASE/CANDIDPTX_Full_Export/joint/teacher_fixed.jsonl
 
 Each record is expected to contain `image_id`, `width`, `height`, `ground_truth`, `boxes`, `scores`, and `labels`. Do **not** derive these by renaming checkpoint files; they require actual inference. These JSONL files are intentionally excluded from the repository.
 
-Portable versions of the four study-disjoint analysis scripts now read the root from `CLOX_BASE` (fallback: repository parent) instead of an individual's `/scratch` path. The bootstrap scripts also require `CLOX_REPORTS_CSV` for a legally accessible `Pneumothorax_reports.csv` mapping `SOPInstanceUID` to `StudyInstanceUID`.
+Portable versions of the two full-export analysis scripts and four study-disjoint analysis scripts now read the root from `CLOX_BASE` (fallback: repository parent) instead of an individual's `/scratch` path. The bootstrap scripts also require `CLOX_REPORTS_CSV` for a legally accessible `Pneumothorax_reports.csv` mapping `SOPInstanceUID` to `StudyInstanceUID`.
 
 ```bash
 export CLOX_BASE=/path/to/CLoX-parent
@@ -48,3 +48,5 @@ The source used for full exports is `CANDIDPTX_BBox_Comparison/run_full_export.s
 ## Confirmed results
 
 The original strict analysis and the 1,000-iteration study bootstrap were rerun successfully from saved prediction exports on Sol and matched the archived results; see [VERIFIED_REPRODUCTION.md](VERIFIED_REPRODUCTION.md). The original E13/E10/E30 checkpoint files were also found; see [CHECKPOINT_MANIFEST.md](CHECKPOINT_MANIFEST.md).
+
+See [`CANDID_PTX_PREPARATION.md`](CANDID_PTX_PREPARATION.md) for exact CANDID-PTX config keys, environment overrides, expected filenames, split checks and study-disjoint limitations.

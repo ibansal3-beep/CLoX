@@ -1,10 +1,12 @@
+# CLoX portability modification: CLOX_BASE environment override; see NOTICE.
 import json
 import sys
+import os
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/scratch/ibansal3/CSE494/practice2")
+ROOT = Path(os.environ.get("CLOX_BASE", str(Path(__file__).resolve().parents[1]))).expanduser().resolve()
 sys.path.insert(0, str(ROOT / "Foundation_X/Foundation_X+"))
 
 from datasets.pycocotools.coco import COCO
