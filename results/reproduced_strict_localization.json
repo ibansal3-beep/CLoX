@@ -1,0 +1,16 @@
+{
+  "source": "ASU Sol sg002 executed 2026-11-21; user-shared stdout and exact bootstrap comparison",
+  "method": "Existing teacher_fixed.jsonl exports; COCO bounding-box AP; 1000-replicate study-clustered bootstrap",
+  "test_images": 3606,
+  "studies": 3576,
+  "bootstrap_iterations": 1000,
+  "bootstrap_seed": 42,
+  "standalone_ap50": 0.32943127053191545,
+  "joint_ap50": 0.3726417069142984,
+  "joint_minus_standalone": 0.04321043638238292,
+  "ci95_low": 0.011108176604948231,
+  "ci95_high": 0.079695534368643,
+  "approximate_bootstrap_p": 0.013986013986013986,
+  "validation": "strict evaluation exit code 0; bootstrap exact field-by-field match to existing JSON",
+  "caveat": "Recalculation from prior prediction exports only; no fresh checkpoint inference or patient-level disjoint proof"
+}

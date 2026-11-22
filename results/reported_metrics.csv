@@ -1,0 +1,5 @@
+split,metric,standalone_pct,joint_pct,difference_pp,notes
+original_test,classification_AUC,96.59,96.26,-0.33,standalone E13 teacher vs joint E30 teacher
+original_test,localization_AP50,36.40,41.25,4.85,standalone E10 teacher vs joint E30 teacher
+train_disjoint,localization_AP50,32.88,37.30,4.41,standalone E10 teacher vs joint E30 teacher
+train_val_disjoint,localization_AP50,32.94,37.26,4.32,study clustered 95pct CI [1.11 7.97] pp

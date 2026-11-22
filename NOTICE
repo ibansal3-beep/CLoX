@@ -1,0 +1,29 @@
+CLoX Research Code — provenance and modification notices
+
+CLoX experimental work: Ishita Bansal, Shafaq Siddiqui, Carlos Mauro,
+Arizona State University. Foundation X+ is upstream-derived work, and this
+repository is NOT a replacement for its original license.
+
+Upstream notice: Foundation_X/Foundation_X+/LICENSE contains the original
+Arizona Board of Regents / Arizona State University license. Redistribution
+is restricted by that license to academic and other non-commercial research;
+it requires preserving notices, supplying the license to recipients, and
+identifying modifications. Review the full text before any public release.
+Original upstream code: https://github.com/jlianglab/Foundation_X
+
+CLoX-modified upstream files in this packaged repository:
+- Foundation_X/Foundation_X+/load_weights.py: fixed invalid indentation,
+  undefined identifiers, head construction and invocation, and checkpoint
+  key handling for the legacy loading utility.
+- Foundation_X/Foundation_X+/models/dino/ops/functions/ms_deform_attn_func.py:
+  made the CUDA backward gradient contiguous before passing it into the
+  compiled operation. This was tested with synthetic A100 inputs on Sol.
+- CANDIDPTX_Study_Disjoint/evaluate_filtered.py,
+  evaluate_train_val_disjoint.py, bootstrap_study.py and
+  bootstrap_train_val_disjoint.py: changed hardcoded evaluation roots to
+  CLOX_BASE and bootstrap report path to CLOX_REPORTS_CSV as applicable.
+
+The other upstream copyright/attribution headers in individual source files
+are retained. Third-party license files and rights should be reviewed before
+publication. This NOTICE does not grant extra rights over upstream source,
+medical data, checkpoints, or third-party dependencies.

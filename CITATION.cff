@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research code, cite the CLoX report and the upstream Foundation X+ work."
+title: "CLoX: Investigating Joint Classification and Localization for Pneumothorax Detection in Chest X-rays"
+type: software
+authors:
+  - family-names: Bansal
+    given-names: Ishita
+  - family-names: Siddiqui
+    given-names: Shafaq
+  - family-names: Mauro
+    given-names: Carlos
+date-released: 2026-11-21
+keywords:
+  - pneumothorax
+  - chest radiography
+  - classification
+  - localization
+  - CANDID-PTX
